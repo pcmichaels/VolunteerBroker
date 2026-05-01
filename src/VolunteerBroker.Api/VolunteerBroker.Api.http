@@ -1,0 +1,6 @@
+@VolunteerBroker.Api_HostAddress = http://localhost:5085
+
+GET {{VolunteerBroker.Api_HostAddress}}/health
+Accept: text/plain
+
+###

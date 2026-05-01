@@ -1,0 +1,20 @@
+﻿# Local agent personality files (see AGENTS.md)
+agents/
+
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.rsuser
+.vs/
+
+# Node / frontend (src/web)
+node_modules/
+dist/
+*.local
+.cache/
+
+# OS / tooling
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,131 @@
+:root {
+  --text: #3f3d47;
+  --text-muted: #6b6575;
+  --text-heading: #121018;
+  --bg: #faf9fc;
+  --surface: #ffffff;
+  --border: #e4e1ea;
+  --accent: #3b5bdb;
+  --accent-soft: rgba(59, 91, 219, 0.12);
+  --nav-active-bg: rgba(59, 91, 219, 0.12);
+  --ok: #1f8a4c;
+  --ok-bg: rgba(31, 138, 76, 0.12);
+  --err: #c03636;
+  --err-bg: rgba(192, 54, 54, 0.1);
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  color-scheme: light;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #d7d3df;
+    --text-muted: #a49dae;
+    --text-heading: #f5f3fb;
+    --bg: #141419;
+    --surface: #1d1e26;
+    --border: #343442;
+    --accent: #91a7ff;
+    --accent-soft: rgba(145, 167, 255, 0.18);
+    --nav-active-bg: rgba(145, 167, 255, 0.18);
+    --ok: #6bdc91;
+    --ok-bg: rgba(107, 220, 145, 0.14);
+    --err: #f87171;
+    --err-bg: rgba(248, 113, 113, 0.14);
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--text-heading);
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.page {
+  max-width: 42rem;
+}
+
+.panel {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge.err {
+  background: var(--err-bg);
+  color: var(--err);
+}

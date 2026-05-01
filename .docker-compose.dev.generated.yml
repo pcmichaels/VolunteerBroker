@@ -1,0 +1,32 @@
+﻿services:
+  api:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /workspace
+    command: >
+      bash -lc "dotnet restore VolunteerBroker.sln &&
+      dotnet build VolunteerBroker.sln --no-restore &&
+      dotnet run --project src/VolunteerBroker.Api --launch-profile http --no-build --urls=http://0.0.0.0:5085"
+    volumes:
+      - ./:/workspace
+      - ./data/db:/workspace/data/db
+    ports:
+      - "5085:5085"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Sqlite__ConnectionString=Data Source=/workspace/data/db/volunteer-broker.dev.db
+      - Sqlite__MigrationsPath=/workspace/data/sqlite/migrations
+
+  web:
+    image: node:lts
+    working_dir: /workspace/src/web
+    command: >
+      sh -lc "npm ci &&
+      npm run dev -- --host 0.0.0.0 --port 5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:5085
+    volumes:
+      - ./:/workspace
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api

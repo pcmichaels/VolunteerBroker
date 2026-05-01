@@ -1,0 +1,4 @@
+# Copy values into your shell, CI secrets store, or user-level environment as needed.
+# Local defaults live in API appsettings and Vite `.env.development`.
+
+ASPNETCORE_ENVIRONMENT=Development
